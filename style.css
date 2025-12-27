@@ -1,0 +1,158 @@
+:root {
+  --background: #f0f7ff;
+  --primary: #dbeafe;
+  --secondary: #60a5fa;
+  --foreground: #1e293b;
+  --white: #ffffff;
+  --blue-soft: #dbeafe;
+  --blue-bright: #60a5fa;
+}
+
+body {
+  font-family: "Quicksand", sans-serif;
+  background-color: var(--background);
+  color: var(--foreground);
+  margin: 0;
+  overflow-x: hidden;
+}
+
+.font-serif {
+  font-family: "Dancing Script", cursive;
+}
+
+.scroll-container {
+  min-height: 100vh;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+}
+
+section {
+  min-height: 100vh;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 1.5rem;
+}
+
+.animate-drift {
+  animation: drift 20s linear infinite;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-100vw);
+  }
+  to {
+    transform: translateX(100vw);
+  }
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 100;
+  animation: floatUp 1.5s ease-out forwards;
+}
+
+.sidebar {
+  transition: transform 0.3s ease-in-out;
+}
+
+.sidebar.closed {
+  transform: translateX(-100%);
+}
+
+.pop-in {
+  animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+button {
+  position: relative;
+  z-index: 20;
+}
+
+.tulip-wrapper {
+  width: 160px;          /* narrower so the group fills it */
+  margin: 1.5rem auto 0;
+}
+
+.tulip-wrapper svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: translateX(-20px); /* stronger left shift */
+}
+
+#maze {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  margin: 0 auto;
+  background: #eff6ff;
+  border-radius: 16px;
+  border: 2px solid #bfdbfe;
+  overflow: hidden;
+}
+
+/* simple walls */
+#maze::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#bfdbfe 0 0) 40px 0 / 10px 180px,
+    linear-gradient(#bfdbfe 0 0) 120px 60px / 10px 180px,
+    linear-gradient(#bfdbfe 0 0) 0 120px / 180px 10px;
+  background-repeat: no-repeat;
+}
+
+/* player */
+#player {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 20px;
+  transition: 0.15s;
+}
+
+/* exit */
+#exit {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  font-size: 22px;
+  animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+  from { transform: scale(1); opacity: 0.8; }
+  to { transform: scale(1.2); opacity: 1; }
+}
+
+
+
